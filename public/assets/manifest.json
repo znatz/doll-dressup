@@ -222,7 +222,7 @@
   {
    "id": "shoes_1",
    "category": "shoes",
-   "name": "くつ",
+   "name": "ストラップシューズ",
    "src": "assets/shoes/1.svg",
    "conflicts": [],
    "tags": [
@@ -253,7 +253,7 @@
   {
    "id": "accessory_3",
    "category": "accessory",
-   "name": "ぼうし",
+   "name": "ベレー帽",
    "src": "assets/accessory/3.svg",
    "conflicts": []
   }
