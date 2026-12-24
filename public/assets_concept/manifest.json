@@ -1,0 +1,261 @@
+{
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1024,
+  "height": 1024
+ },
+ "categories": [
+  {
+   "id": "bg",
+   "label": "背景",
+   "zIndex": 0,
+   "required": true,
+   "allowNone": false
+  },
+  {
+   "id": "hair_back",
+   "label": "後ろ髪",
+   "zIndex": 5,
+   "required": false,
+   "allowNone": true
+  },
+  {
+   "id": "base",
+   "label": "素体",
+   "zIndex": 10,
+   "required": true,
+   "allowNone": false
+  },
+  {
+   "id": "bottoms",
+   "label": "ボトムス",
+   "zIndex": 30,
+   "required": false,
+   "allowNone": true
+  },
+  {
+   "id": "tops",
+   "label": "トップス",
+   "zIndex": 40,
+   "required": false,
+   "allowNone": true
+  },
+  {
+   "id": "face",
+   "label": "表情",
+   "zIndex": 50,
+   "required": true,
+   "allowNone": false
+  },
+  {
+   "id": "hair_front",
+   "label": "前髪",
+   "zIndex": 60,
+   "required": false,
+   "allowNone": true
+  },
+  {
+   "id": "shoes",
+   "label": "靴",
+   "zIndex": 70,
+   "required": false,
+   "allowNone": true
+  },
+  {
+   "id": "accessory",
+   "label": "小物",
+   "zIndex": 80,
+   "required": false,
+   "allowNone": true
+  }
+ ],
+ "items": [
+  {
+   "id": "bg_1",
+   "category": "bg",
+   "name": "さくら",
+   "src": "assets/bg/1.svg",
+   "conflicts": [],
+   "tags": [
+    "default"
+   ]
+  },
+  {
+   "id": "bg_2",
+   "category": "bg",
+   "name": "そら",
+   "src": "assets/bg/2.svg",
+   "conflicts": []
+  },
+  {
+   "id": "bg_3",
+   "category": "bg",
+   "name": "よる",
+   "src": "assets/bg/3.svg",
+   "conflicts": []
+  },
+  {
+   "id": "base_1",
+   "category": "base",
+   "name": "フェア",
+   "src": "assets/base/1.svg",
+   "conflicts": [],
+   "tags": [
+    "default"
+   ]
+  },
+  {
+   "id": "base_2",
+   "category": "base",
+   "name": "ナチュラル",
+   "src": "assets/base/2.svg",
+   "conflicts": []
+  },
+  {
+   "id": "base_3",
+   "category": "base",
+   "name": "ディープ",
+   "src": "assets/base/3.svg",
+   "conflicts": []
+  },
+  {
+   "id": "hair_back_1",
+   "category": "hair_back",
+   "name": "ロング",
+   "src": "assets/hair_back/1.svg",
+   "conflicts": [],
+   "tags": [
+    "default"
+   ]
+  },
+  {
+   "id": "hair_back_2",
+   "category": "hair_back",
+   "name": "ツインテール",
+   "src": "assets/hair_back/2.svg",
+   "conflicts": []
+  },
+  {
+   "id": "bottoms_1",
+   "category": "bottoms",
+   "name": "スカート",
+   "src": "assets/bottoms/1.svg",
+   "conflicts": [],
+   "tags": [
+    "default"
+   ]
+  },
+  {
+   "id": "bottoms_2",
+   "category": "bottoms",
+   "name": "ズボン",
+   "src": "assets/bottoms/2.svg",
+   "conflicts": []
+  },
+  {
+   "id": "tops_1",
+   "category": "tops",
+   "name": "Tシャツ",
+   "src": "assets/tops/1.svg",
+   "conflicts": [],
+   "tags": [
+    "default"
+   ]
+  },
+  {
+   "id": "tops_2",
+   "category": "tops",
+   "name": "パーカー",
+   "src": "assets/tops/2.svg",
+   "conflicts": []
+  },
+  {
+   "id": "tops_3",
+   "category": "tops",
+   "name": "ワンピース",
+   "src": "assets/tops/3.svg",
+   "conflicts": [
+    "bottoms"
+   ]
+  },
+  {
+   "id": "face_1",
+   "category": "face",
+   "name": "にこ",
+   "src": "assets/face/1.svg",
+   "conflicts": [],
+   "tags": [
+    "default"
+   ]
+  },
+  {
+   "id": "face_2",
+   "category": "face",
+   "name": "ウインク",
+   "src": "assets/face/2.svg",
+   "conflicts": []
+  },
+  {
+   "id": "face_3",
+   "category": "face",
+   "name": "おどろき",
+   "src": "assets/face/3.svg",
+   "conflicts": []
+  },
+  {
+   "id": "hair_front_1",
+   "category": "hair_front",
+   "name": "ぱっつん",
+   "src": "assets/hair_front/1.svg",
+   "conflicts": [],
+   "tags": [
+    "default"
+   ]
+  },
+  {
+   "id": "hair_front_2",
+   "category": "hair_front",
+   "name": "ながし",
+   "src": "assets/hair_front/2.svg",
+   "conflicts": []
+  },
+  {
+   "id": "shoes_1",
+   "category": "shoes",
+   "name": "くつ",
+   "src": "assets/shoes/1.svg",
+   "conflicts": [],
+   "tags": [
+    "default"
+   ]
+  },
+  {
+   "id": "shoes_2",
+   "category": "shoes",
+   "name": "ブーツ",
+   "src": "assets/shoes/2.svg",
+   "conflicts": []
+  },
+  {
+   "id": "accessory_1",
+   "category": "accessory",
+   "name": "めがね",
+   "src": "assets/accessory/1.svg",
+   "conflicts": []
+  },
+  {
+   "id": "accessory_2",
+   "category": "accessory",
+   "name": "リボン",
+   "src": "assets/accessory/2.svg",
+   "conflicts": []
+  },
+  {
+   "id": "accessory_3",
+   "category": "accessory",
+   "name": "ぼうし",
+   "src": "assets/accessory/3.svg",
+   "conflicts": []
+  }
+ ]
+}
