@@ -1,0 +1,161 @@
+================================================================================
+人形着せ替えアプリ（Doll Dress-Up Web App）仕様書（MVP〜v1.1）
+================================================================================
+
+1. 概要・ゴール
+--------------------------------------------------------------------------------
+- 目的:
+  ブラウザ上で素体（人形）に髪型・服・アクセサリーなどのパーツを重ねて着せ替え、
+  SNS共有用の画像保存やコーデ管理ができるWebアプリを提供する。
+- ホスティング前提:
+  GitHub Pages（GitHub Actionsビルド成果物の静的配信）で動作し、
+  バックエンドAPI・DBは不使用。
+- ターゲット:
+  イラスト・キャラクター創作好き、VTuber/OC（オリジナルキャラクター）ファン、
+  ライトな着せ替えゲーム層。
+
+
+2. 技術スタック・構成案
+--------------------------------------------------------------------------------
+- フレームワーク: React + TypeScript + Vite（または Vanilla TS / Preact で軽量化）
+- スタイリング: CSS Modules / Tailwind CSS（モバイル〜デスクトップのレスポンシブ対応）
+- 描画方式:
+  HTML5 <canvas> によるレイヤー合成（書き出し用）＋ 表示用レイヤー（DOM <img> または <canvas>）
+  ※推奨: プレビューは高速なレイヤー描画、PNG保存時に高解像度 <canvas> へ一括合成。
+- 永続化: localStorage（お気に入りコーデ、設定）、URLハッシュ（任意：共有用エンコード文字列）
+- デプロイ: GitHub Actions（push to main -> npm run build -> GitHub Pages deploy）
+
+
+3. ディレクトリ構成案
+--------------------------------------------------------------------------------
+.
+├── .github/workflows/deploy.yml   # GitHub Pages 自動デプロイ設定
+├── vite.config.ts                 # base パス設定（例: base: "/<repo-name>/"）
+├── public/
+│   └── assets/
+│       ├── manifest.json          # パーツ定義・表示順・サムネイルパス
+│       ├── base/                  # 素体・肌色バリエーション
+│       ├── hair_back/             # 後ろ髪
+│       ├── face/                  # 表情・目・眉・口
+│       ├── tops/                  # トップス・ワンピース
+│       ├── bottoms/               # ボトムス・スカート
+│       ├── shoes/                 # 靴
+│       ├── outer/                 # アウター
+│       ├── accessory/             # 帽子・眼鏡・小物
+│       └── bg/                    # 背景
+├── src/
+│   ├── types/dressup.ts
+│   ├── data/loader.ts
+│   ├── components/
+│   │   ├── StageCanvas.tsx        # 着せ替えステージ
+│   │   ├── CategoryTabs.tsx       # カテゴリ切替
+│   │   ├── ItemPalette.tsx        # パーツ一覧
+│   │   ├── ActionBar.tsx          # ランダム/リセット/保存/コーデ帳
+│   │   └── WardrobeModal.tsx      # 保存済みコーデ管理
+│   ├── utils/exporter.ts          # PNG合成・ダウンロード
+│   └── App.tsx
+└── index.html
+
+
+4. 機能要件
+--------------------------------------------------------------------------------
+[4.1 コア機能（MVP）]
+1. レイヤー着せ替え
+   - カテゴリ別（素体/肌色、後ろ髪、表情、前髪、トップス、ボトムス、靴、アクセ、背景）に
+     パーツを選択・解除できる。
+   - 固定の zIndex（描画順）に従って重ね合わせる。
+2. カラー/バリエーション切替（任意・拡張可）
+   - 同一パーツに色違い画像がある場合の切替（初期は画像差し替え推奨で破綻防止）。
+3. ランダムコーデ
+   - 必須カテゴリを考慮しつつランダム生成。ロック機能（特定カテゴリ固定）を推奨。
+4. リセット
+   - 初期状態に戻す。
+5. PNG画像書き出し
+   - 現在のレイヤー構成を透過PNGまたは背景付きPNGとしてダウンロード。
+     （ファイル名例: doll-20261224-2336.png）
+6. ローカル保存（コーデ帳）
+   - localStorage に最大20〜50件保存・呼び出し・削除。
+
+[4.2 サブ機能（v1.1以降）]
+- Undo / Redo（直近20手程度）
+- 左右反転（ステージのミラー表示・書き出し反映）
+- パーツ微調整（一部アクセサリのみオフセット/スケール許可、基本は座標固定）
+- 共有URL / JSONエクスポート（パーツIDマップをBase64URL化してURLハッシュに載せる）
+- 多言語対応（日/英切替）
+
+
+5. データ仕様（manifest.json）
+--------------------------------------------------------------------------------
+全パーツ画像は「同一キャンバスサイズ（例: 1024x1024、透過PNG）」に統一し、
+座標ズレを防ぐ。
+
+{
+  "version": "1.0.0",
+  "canvas": { "width": 1024, "height": 1024 },
+  "categories": [
+    { "id": "bg",         "label": "背景",     "zIndex": 0,  "required": true,  "allowNone": false },
+    { "id": "base",       "label": "素体",     "zIndex": 10, "required": true,  "allowNone": false },
+    { "id": "hair_back",  "label": "後ろ髪",   "zIndex": 20, "required": false, "allowNone": true  },
+    { "id": "bottoms",    "label": "ボトムス", "zIndex": 30, "required": false, "allowNone": true  },
+    { "id": "tops",       "label": "トップス", "zIndex": 40, "required": false, "allowNone": true  },
+    { "id": "face",       "label": "表情",     "zIndex": 50, "required": true,  "allowNone": false },
+    { "id": "hair_front", "label": "前髪",     "zIndex": 60, "required": false, "allowNone": true  },
+    { "id": "shoes",      "label": "靴",       "zIndex": 70, "required": false, "allowNone": true  },
+    { "id": "accessory",  "label": "小物",     "zIndex": 80, "required": false, "allowNone": true  }
+  ],
+  "items": [
+    {
+      "id": "base_fair",
+      "category": "base",
+      "name": "フェアスキン",
+      "src": "assets/base/fair.png",
+      "thumb": "assets/base/fair_thumb.webp",
+      "tags": ["default"],
+      "conflicts": []
+    }
+  ]
+}
+
+- 競合制御（conflicts）:
+  「全身ワンピース」を選んだら tops / bottoms を解除または排他にするルールを定義可能にする。
+
+
+6. 状態管理・ストレージ仕様
+--------------------------------------------------------------------------------
+export type SelectionState = Record<string, string | null>; // categoryId -> itemId | null
+
+export interface SavedOutfit {
+  id: string;
+  name: string;
+  createdAt: string; // ISO8601
+  selection: SelectionState;
+  lockedCategories?: string[];
+}
+
+- GitHub Pages のサブパス配信（https://<user>.github.io/<repo>/）を考慮し、
+  アセットパスは import.meta.env.BASE_URL 経由で解決する。
+
+
+7. UI/UX・レスポンシブ要件
+--------------------------------------------------------------------------------
+- デスクトップ: 左/中央にステージ（アスペクト比固定）、右にカテゴリタブ＋パーツグリッド。
+- モバイル: 上部にステージ（画面高の45〜55%程度）、下部にカテゴリタブ＋パレット。
+- アクセシビリティ: キーボード操作（矢印キーでタブ切替）、alt属性付与、コントラスト確保。
+
+
+8. セキュリティ・運用・規約配慮
+--------------------------------------------------------------------------------
+- 外部通信なし: ユーザー入力のサーバー送信を行わない。
+- 画像書き出しのCORS: 同一オリジン（GitHub Pages配下）の画像のみをCanvas描画し、
+  toDataURL / toBlob の Tainted Canvas エラーを回避。
+- 著作権・利用規約: 自作/許諾済み素材のみ同梱し、フッターにクレジット表記・二次創作可否を明記。
+- 容量管理: パーツ画像は圧縮PNG/WebP化し、リポジトリ肥大化を防ぐ。
+
+
+9. 非機能要件・受け入れ基準（MVP）
+--------------------------------------------------------------------------------
+- 初回ロードでUIが表示され、主要パーツが破綻なく重なる。
+- 任意の組み合わせでPNG保存を実行し、破損のない画像がダウンロードされる。
+- リロード後も localStorage に保存したコーデが残る。
+- ブラウザコンソールに重大なエラー・404がない。
+- mainブランチへのpushでGitHub Actionsが成功し、Pages上に公開される。
