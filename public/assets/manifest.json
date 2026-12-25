@@ -1,5 +1,5 @@
 {
- "version": "1.0.0",
+ "version": "1.1.0",
  "canvas": {
   "width": 1024,
   "height": 1024
@@ -71,30 +71,6 @@
  ],
  "items": [
   {
-   "id": "bg_1",
-   "category": "bg",
-   "name": "さくら",
-   "src": "assets/bg/1.svg",
-   "conflicts": [],
-   "tags": [
-    "default"
-   ]
-  },
-  {
-   "id": "bg_2",
-   "category": "bg",
-   "name": "ゆうやけ",
-   "src": "assets/bg/2.svg",
-   "conflicts": []
-  },
-  {
-   "id": "bg_3",
-   "category": "bg",
-   "name": "よる",
-   "src": "assets/bg/3.svg",
-   "conflicts": []
-  },
-  {
    "id": "base_1",
    "category": "base",
    "name": "フェア",
@@ -119,6 +95,51 @@
    "conflicts": []
   },
   {
+   "id": "bg_1",
+   "category": "bg",
+   "name": "さくら",
+   "src": "assets/bg/1.svg",
+   "conflicts": [],
+   "tags": [
+    "default"
+   ]
+  },
+  {
+   "id": "bg_2",
+   "category": "bg",
+   "name": "ゆうやけ",
+   "src": "assets/bg/2.svg",
+   "conflicts": []
+  },
+  {
+   "id": "bg_3",
+   "category": "bg",
+   "name": "よる",
+   "src": "assets/bg/3.svg",
+   "conflicts": []
+  },
+  {
+   "id": "bg_4",
+   "category": "bg",
+   "name": "教室",
+   "src": "assets/bg/4.svg",
+   "conflicts": []
+  },
+  {
+   "id": "bg_5",
+   "category": "bg",
+   "name": "喫茶",
+   "src": "assets/bg/5.svg",
+   "conflicts": []
+  },
+  {
+   "id": "bg_6",
+   "category": "bg",
+   "name": "電車",
+   "src": "assets/bg/6.svg",
+   "conflicts": []
+  },
+  {
    "id": "hair_back_1",
    "category": "hair_back",
    "name": "ツインテール",
@@ -136,27 +157,55 @@
    "conflicts": []
   },
   {
-   "id": "bottoms_1",
-   "category": "bottoms",
-   "name": "チェックスカート",
-   "src": "assets/bottoms/1.svg",
+   "id": "hair_back_3",
+   "category": "hair_back",
+   "name": "サイドポニー",
+   "src": "assets/hair_back/3.svg",
+   "conflicts": []
+  },
+  {
+   "id": "hair_back_4",
+   "category": "hair_back",
+   "name": "ストレートロング",
+   "src": "assets/hair_back/4.svg",
+   "conflicts": []
+  },
+  {
+   "id": "hair_back_5",
+   "category": "hair_back",
+   "name": "三つ編み",
+   "src": "assets/hair_back/5.svg",
+   "conflicts": []
+  },
+  {
+   "id": "hair_front_1",
+   "category": "hair_front",
+   "name": "ボブ",
+   "src": "assets/hair_front/1.svg",
    "conflicts": [],
    "tags": [
     "default"
    ]
   },
   {
-   "id": "bottoms_2",
-   "category": "bottoms",
-   "name": "デニムショーパン",
-   "src": "assets/bottoms/2.svg",
+   "id": "hair_front_2",
+   "category": "hair_front",
+   "name": "サイド分け",
+   "src": "assets/hair_front/2.svg",
    "conflicts": []
   },
   {
-   "id": "bottoms_3",
-   "category": "bottoms",
-   "name": "ティアードスカート",
-   "src": "assets/bottoms/3.svg",
+   "id": "hair_front_3",
+   "category": "hair_front",
+   "name": "センター分け",
+   "src": "assets/hair_front/3.svg",
+   "conflicts": []
+  },
+  {
+   "id": "hair_front_4",
+   "category": "hair_front",
+   "name": "姫ぱっつん",
+   "src": "assets/hair_front/4.svg",
    "conflicts": []
   },
   {
@@ -184,6 +233,72 @@
    "conflicts": []
   },
   {
+   "id": "tops_4",
+   "category": "tops",
+   "name": "カーディガン",
+   "src": "assets/tops/4.svg",
+   "conflicts": []
+  },
+  {
+   "id": "tops_5",
+   "category": "tops",
+   "name": "ブレザー",
+   "src": "assets/tops/5.svg",
+   "conflicts": []
+  },
+  {
+   "id": "tops_6",
+   "category": "tops",
+   "name": "オフショル",
+   "src": "assets/tops/6.svg",
+   "conflicts": []
+  },
+  {
+   "id": "bottoms_1",
+   "category": "bottoms",
+   "name": "チェックスカート",
+   "src": "assets/bottoms/1.svg",
+   "conflicts": [],
+   "tags": [
+    "default"
+   ]
+  },
+  {
+   "id": "bottoms_2",
+   "category": "bottoms",
+   "name": "デニムショーパン",
+   "src": "assets/bottoms/2.svg",
+   "conflicts": []
+  },
+  {
+   "id": "bottoms_3",
+   "category": "bottoms",
+   "name": "ティアードスカート",
+   "src": "assets/bottoms/3.svg",
+   "conflicts": []
+  },
+  {
+   "id": "bottoms_4",
+   "category": "bottoms",
+   "name": "ロングプリーツ",
+   "src": "assets/bottoms/4.svg",
+   "conflicts": []
+  },
+  {
+   "id": "bottoms_5",
+   "category": "bottoms",
+   "name": "ワイドパンツ",
+   "src": "assets/bottoms/5.svg",
+   "conflicts": []
+  },
+  {
+   "id": "bottoms_6",
+   "category": "bottoms",
+   "name": "スコート",
+   "src": "assets/bottoms/6.svg",
+   "conflicts": []
+  },
+  {
    "id": "face_1",
    "category": "face",
    "name": "にこ",
@@ -208,20 +323,17 @@
    "conflicts": []
   },
   {
-   "id": "hair_front_1",
-   "category": "hair_front",
-   "name": "ボブ",
-   "src": "assets/hair_front/1.svg",
-   "conflicts": [],
-   "tags": [
-    "default"
-   ]
+   "id": "face_4",
+   "category": "face",
+   "name": "きらきら",
+   "src": "assets/face/4.svg",
+   "conflicts": []
   },
   {
-   "id": "hair_front_2",
-   "category": "hair_front",
-   "name": "サイドポニー",
-   "src": "assets/hair_front/2.svg",
+   "id": "face_5",
+   "category": "face",
+   "name": "てれ",
+   "src": "assets/face/5.svg",
    "conflicts": []
   },
   {
@@ -249,6 +361,20 @@
    "conflicts": []
   },
   {
+   "id": "shoes_4",
+   "category": "shoes",
+   "name": "ストラップ",
+   "src": "assets/shoes/4.svg",
+   "conflicts": []
+  },
+  {
+   "id": "shoes_5",
+   "category": "shoes",
+   "name": "バレエ",
+   "src": "assets/shoes/5.svg",
+   "conflicts": []
+  },
+  {
    "id": "accessory_1",
    "category": "accessory",
    "name": "ねこみみ",
@@ -265,8 +391,29 @@
   {
    "id": "accessory_3",
    "category": "accessory",
-   "name": "リボン＆チョーカー",
+   "name": "リボン",
    "src": "assets/accessory/3.svg",
+   "conflicts": []
+  },
+  {
+   "id": "accessory_4",
+   "category": "accessory",
+   "name": "ベレー",
+   "src": "assets/accessory/4.svg",
+   "conflicts": []
+  },
+  {
+   "id": "accessory_5",
+   "category": "accessory",
+   "name": "ハートチョーカー",
+   "src": "assets/accessory/5.svg",
+   "conflicts": []
+  },
+  {
+   "id": "accessory_6",
+   "category": "accessory",
+   "name": "花飾り",
+   "src": "assets/accessory/6.svg",
    "conflicts": []
   }
  ]
