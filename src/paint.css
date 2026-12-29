@@ -1,0 +1,121 @@
+:root {
+  --ink: #4a3550;
+  --ink-soft: #7a6a80;
+  --paper: #fff4f8;
+  --card: #ffffff;
+  --pink: #ff7bac;
+  --pink-deep: #e0558b;
+  --lav: #d9ccff;
+  --mint: #cdf3e4;
+  --line: #f1c6d8;
+  --shadow: 0 6px 20px rgba(224, 85, 139, 0.12);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background:
+    radial-gradient(circle at 15% 10%, #ffe3ee 0, transparent 40%),
+    radial-gradient(circle at 85% 90%, #e5dcff 0, transparent 45%),
+    var(--paper);
+  color: var(--ink);
+  font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Noto Sans JP", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+#app {
+  min-height: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 380px);
+  grid-template-areas: "header header" "stage tools" "footer footer";
+  gap: 12px 16px;
+}
+header { grid-area: header; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+h1 { margin: 0; font-size: clamp(1.3rem, 3vw, 1.9rem); letter-spacing: .02em; display: flex; align-items: center; gap: 6px; }
+.logo { font-size: 1.2em; }
+.lead { margin: 0; color: var(--ink-soft); flex: 1 1 auto; }
+.mode { display: flex; background: var(--card); border-radius: 999px; padding: 4px; box-shadow: var(--shadow); }
+.mode button { border: 0; background: transparent; border-radius: 999px; padding: 8px 16px; font-weight: bold; }
+.mode button[aria-pressed="true"] { background: var(--pink); color: #fff; }
+
+#stage {
+  grid-area: stage;
+  position: relative;
+  background: linear-gradient(180deg, #fff9fc 0%, #ffe9f2 60%, #f3e8ff 100%);
+  border: 3px solid #fff;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  min-height: 420px;
+  height: min(78vh, 820px);
+  touch-action: none;
+}
+#gl { display: block; width: 100%; height: 100%; cursor: crosshair; }
+#stage.orbit #gl { cursor: grab; }
+#stage.orbit.dragging #gl { cursor: grabbing; }
+#stage.picker #gl { cursor: copy; }
+#loading {
+  position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; text-align: center;
+  background: rgba(255, 244, 248, .92); font-weight: bold; color: var(--pink-deep);
+}
+#loading[hidden] { display: none; }
+#loading progress { width: 200px; accent-color: var(--pink); }
+.spinner { width: 46px; height: 46px; margin: 0 auto; border-radius: 50%; border: 5px solid var(--line); border-top-color: var(--pink); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#hint {
+  position: absolute; left: 12px; bottom: 12px; font-size: .78rem; color: var(--ink-soft);
+  background: rgba(255,255,255,.75); padding: 4px 10px; border-radius: 999px; pointer-events: none;
+}
+#stage-btns { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
+#stage-btns button {
+  width: 44px; height: 44px; border-radius: 50%; font-size: 1.25rem; padding: 0;
+  border: 2px solid #fff; background: rgba(255,255,255,.9); box-shadow: var(--shadow);
+}
+#stage-btns button[aria-pressed="true"] { background: var(--lav); }
+
+#tools { grid-area: tools; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+fieldset { border: 0; margin: 0; padding: 10px 12px 12px; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
+legend { font-weight: bold; color: var(--pink-deep); padding: 0 6px; font-size: .9rem; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.row + .row { margin-top: 8px; }
+button {
+  font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 12px;
+  padding: 7px 11px; cursor: pointer; transition: transform .08s, background .12s;
+}
+button:hover { background: #fff5f9; }
+button:active { transform: scale(.96); }
+button:disabled { opacity: .35; cursor: default; transform: none; }
+button[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
+button.danger { border-color: #ffb3b3; color: #b3261e; }
+:focus-visible { outline: 3px solid var(--pink-deep); outline-offset: 2px; }
+
+label.range { display: flex; align-items: center; gap: 8px; flex: 1 1 160px; }
+label.range input { flex: 1; accent-color: var(--pink); min-width: 80px; }
+label.range span { min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+label.check { display: flex; align-items: center; gap: 4px; }
+label.check input { accent-color: var(--pink); width: 18px; height: 18px; }
+label.color { display: flex; align-items: center; gap: 8px; }
+label.color input { width: 44px; height: 32px; border: 0; padding: 0; background: none; cursor: pointer; }
+#swatch { width: 32px; height: 32px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--line); background: var(--pink); }
+
+#palette { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; margin-bottom: 8px; }
+#palette button {
+  aspect-ratio: 1; padding: 0; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--line);
+}
+#palette button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--pink-deep); transform: scale(1.08); }
+
+.note { margin: 8px 0 0; font-size: .78rem; color: var(--ink-soft); }
+#msg { min-height: 1.4em; margin: 0; font-weight: bold; color: var(--pink-deep); }
+footer { grid-area: footer; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; font-size: .82rem; color: var(--ink-soft); }
+footer a { color: var(--pink-deep); }
+
+@media (max-width: 860px) {
+  #app { grid-template-columns: 1fr; grid-template-areas: "header" "stage" "tools" "footer"; gap: 10px; padding: 8px 8px calc(10px + env(safe-area-inset-bottom)); }
+  #stage { height: 58vh; min-height: 320px; }
+  .lead { flex-basis: 100%; order: 3; font-size: .85rem; }
+  #palette { grid-template-columns: repeat(9, 1fr); }
+  #stage-btns button { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } button { transition: none; } }
