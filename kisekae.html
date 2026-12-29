@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>きせかえ手帖</title></head>
+<body>
+<header><h1>きせかえ手帖</h1><div id="actions"></div></header>
+<main>
+<section id="stage"><canvas id="cv" width="1024" height="1024" role="img" aria-label="着せ替え人形のプレビュー"></canvas></section>
+<section id="panel"><div id="tabs" role="tablist"></div><label><input type="checkbox" id="lock"> このカテゴリをランダムで固定</label><div id="items"></div></section>
+</main>
+<dialog id="wardrobe"><h2>コーデ帳</h2><ul id="list"></ul><button id="close">閉じる</button></dialog>
+<p id="msg" role="status"></p>
+<footer>同梱の仮素材はこのアプリ用の自作です。二次創作の可否はここに明記してください。<label><input type="checkbox" id="clear"> 背景を透過して保存</label></footer>
+<script type="module" src="/src/main.ts"></script>
+</body></html>
